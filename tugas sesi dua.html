@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Pribadi - CSS Grid Version</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            padding: 20px;
+        }
+
+        /* Grid Container Utama */
+        .website {
+            display: grid;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+                      
+        }
+
+        /* SECTION 1: MENU */
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(3, auto);
+            justify-content: end;
+            gap: 20px;
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            background-color: #007bff;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            padding: 5px 10px;
+        }
+
+        .menu a:hover {
+            color: #007bff;
+        }
+
+        /* SECTION 2: JUDUL & GAMBAR */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .hero-text {
+            display: grid;
+            gap: 15px;
+            align-content: center;     /* rata tengah vertikal */
+            justify-items: center;     /* rata tengah horizontal */
+            text-align: center;        /* rata tengah teks */
+        }
+
+        .hero-text h1 {
+            font-size: 32px;
+            color: #333;
+        }
+
+        .hero-text p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .hero-text button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            justify-self: center; /* rata tengah horizontal */
+            align-content: center; /* rata tengah vertikal */
+        }
+
+        .hero-text button:hover {
+            background-color: #0056b3;
+        }
+
+        .hero-image {
+            display: grid;
+            place-items: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* SECTION 3: ABOUT ME */
+        .about {
+            display: grid;
+            gap: 20px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .about-header {
+            display: grid;
+            gap: 10px;
+            text-align: center;
+        }
+
+        .about-header h1 {
+            font-size: 28px;
+            color: #333;
+        }
+
+        .about-header p {
+            color: #666;
+        }
+
+        .biodata {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .biodata-item {
+            background-color: #f0f0f0;
+            padding: 20px;
+            text-align: center;
+            border-radius: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* SECTION 4: PORTOFOLIO */
+        .portfolio {
+            display: grid;
+            gap: 20px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .portfolio h1 {
+            text-align: center;
+            font-size: 28px;
+            color: #333;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .portfolio-item {
+            display: grid;
+            gap: 10px;
+            text-align: center;
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .portfolio-item img {
+        width: 100%;
+        max-width: 375px;  /* diperbesar dari 200px jadi 300px */
+        height: 200px;     /* tambah tinggi tetap */
+        object-fit: cover; /* biar gambar rapi tidak gepeng */
+        margin: 0 auto;
+        border-radius: 5px;
+        }      
+
+        .portfolio-item h3 {
+            color: #333;
+        }
+
+        .portfolio-item p {
+            color: #666;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+            
+            .biodata {
+                grid-template-columns: 1fr;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="website">
+        <!-- SECTION 1: MENU (grid dengan justify-content: end) -->
+        <nav class="menu">
+            <a href="#">Header</a>
+            <a href="#">Biodata</a>
+            <a href="#">Portofolio</a>
+        </nav>
+
+        <!-- SECTION 2: JUDUL KIRI, GAMBAR KANAN (grid 2 kolom) -->
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Selamat Datang di Website Saya</h1>
+                <p>Proyek sederhana saya dalam belajar coding</p>
+                <button>Pelajari Lebih Lanjut</button>
+            </div>
+            <div class="hero-image">
+                <img src="coding.jpg" alt="Gambar di Kanan">
+            </div>
+        </section>
+
+
+        <!-- SECTION 3: BIODATA (grid 3 kolom untuk 6 item) -->
+        <section class="about">
+            <div class="about-header">
+                <h1>Tentang Saya</h1>
+                <p>Sekilas Tentang Saya</p>
+            </div>
+            
+            <div class="biodata">
+                <div class="biodata-item">Nama : Muhammad Firdaus Sriyadi</div>
+                <div class="biodata-item">Pendidikan : Universitas Indonesia</div>
+                <div class="biodata-item">Pekerjaan : Web Developer</div>
+                <div class="biodata-item">Kontak : m.firdaus.sriyadi@gmail.com</div>
+                <div class="biodata-item">Hobi : Coding, Reading</div>
+                <div class="biodata-item">Alamat : Tangerang Selatan</div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: PORTOFOLIO (grid 3 kolom) -->
+        <section class="portfolio">
+            <h1>Portofolio</h1>
+            
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <img src="porto1.JPG" alt="Proyek 1">
+                    <h3>Proyek 1</h3>
+                    <p>Pengembangan Back End di kantor</p>
+                </div>
+                <div class="portfolio-item">
+                    <img src="porto2.JPG" alt="Proyek 2">
+                    <h3>Proyek 2</h3>
+                    <p>Pengembangan Framework Back End</p>
+                </div>
+                <div class="portfolio-item">
+                    <img src="porto3.JPG" alt="Proyek 3">
+                    <h3>Proyek 3</h3>
+                    <p>Pelatihan bahasa pemrograman</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
